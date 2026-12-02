@@ -1,0 +1,1 @@
+(function(){'use strict';document.addEventListener('DOMContentLoaded',function(){var nav=document.querySelector('.gre-new-des-uk-blo-hom-pag-header nav');if(nav){nav.querySelectorAll('a').forEach(function(a){a.addEventListener('focus',function(){a.classList.add('is-focused');});});}});}());
