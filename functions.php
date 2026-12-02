@@ -134,7 +134,7 @@ function gah_customize_register($wp_customize)
 }
 add_action('customize_register', 'gah_customize_register');
 
-/* GitHub Releases updater. Create a release asset named greatassignmenthelp.zip.
+/* GitHub Releases updater. Create a release asset named greatassignmenthelpcouk-blog-theme.zip.
  * The ZIP must contain a top-level folder named greatassignmenthelp/.
  */
 function gah_update_settings_page()
@@ -150,11 +150,11 @@ function gah_update_settings_html()
     }
     if (isset($_POST['gah_save_update_settings']) && check_admin_referer('gah_update_settings')) {
         update_option('gah_github_repo', sanitize_text_field(isset($_POST['gah_github_repo']) ? wp_unslash($_POST['gah_github_repo']) : ''));
-        update_option('gah_github_asset', sanitize_file_name(isset($_POST['gah_github_asset']) ? wp_unslash($_POST['gah_github_asset']) : 'greatassignmenthelp.zip'));
+        update_option('gah_github_asset', sanitize_file_name(isset($_POST['gah_github_asset']) ? wp_unslash($_POST['gah_github_asset']) : 'greatassignmenthelpcouk-blog-theme.zip'));
         echo '<div class="updated"><p>' . esc_html__('Update settings saved.', 'greatassignmenthelp') . '</p></div>';
     }
     $repo = get_option('gah_github_repo', '');
-    $asset = get_option('gah_github_asset', 'greatassignmenthelp.zip');
+    $asset = get_option('gah_github_asset', 'greatassignmenthelpcouk-blog-theme.zip');
 ?>
     <div class="wrap">
         <h1><?php esc_html_e('Great Assignment Help – Theme Updates', 'greatassignmenthelp'); ?></h1>
@@ -200,7 +200,7 @@ function gah_github_latest_release()
     if (!is_array($data) || empty($data['tag_name']) || empty($data['assets'])) {
         return false;
     }
-    $asset_name = get_option('gah_github_asset', 'greatassignmenthelp.zip');
+    $asset_name = get_option('gah_github_asset', 'greatassignmenthelpcouk-blog-theme.zip');
     $package = '';
     foreach ($data['assets'] as $asset) {
         if (!empty($asset['name']) && $asset['name'] === $asset_name && !empty($asset['browser_download_url'])) {
